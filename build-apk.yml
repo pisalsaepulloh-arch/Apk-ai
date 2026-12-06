@@ -42,6 +42,7 @@ jobs:
           fi
 
           PROJECT_DIR=$(dirname "$WRAPPER")
+          cp google-services.json "$PROJECT_DIR/app/google-services.json"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
           chmod +x "$WRAPPER"
@@ -61,7 +62,7 @@ jobs:
       - name: Install Android SDK packages
         run: |
           sdkmanager "platform-tools" \
-            "platforms;android-36-ext1" \
+            "platforms;android-36" \
             "build-tools;36.0.0"
 
       - name: Generate Debug Keystore
