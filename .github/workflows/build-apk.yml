@@ -49,6 +49,16 @@ jobs:
           test -f "$PROJECT_DIR/settings.gradle.kts"
           test -f "$PROJECT_DIR/app/build.gradle.kts"
 
+          
+      - name: Add Firebase config
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f google-services.json
+          cp google-services.json "$PROJECT_DIR/app/google-services.json"
+          echo "Firebase config copied successfully"
+          
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
