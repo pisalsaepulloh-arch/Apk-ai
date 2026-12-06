@@ -22,11 +22,32 @@ jobs:
       - name: Extract Android project
         shell: bash
         run: |
-          set -e
+          set -euo pipefail
+          shopt -s nullglob
+          archives=( *.zip )
+
+          if [ "${#archives[@]}" -ne 1 ]; then
+            echo "Expected exactly one ZIP file."
+            exit 1
+          fi
+
           mkdir project
-          unzip -q *.zip -d project
-          test -f project/settings.gradle.kts
-          test -f project/app/build.gradle.kts
+          unzip -q "${archives[0]}" -d project
+
+          WRAPPER=$(find project -type f -name gradlew -print -quit)
+
+          if [ -z "$WRAPPER" ]; then
+            echo "gradlew not found in ZIP."
+            exit 1
+          fi
+
+          PROJECT_DIR=$(dirname "$WRAPPER")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+          chmod +x "$WRAPPER"
+
+          test -f "$PROJECT_DIR/settings.gradle.kts"
+          test -f "$PROJECT_DIR/app/build.gradle.kts"
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -35,32 +56,35 @@ jobs:
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          cmdline-tools-version: 16.0
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
+        uses: android-actions/setup-android@v4
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.9"
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager "platform-tools" \
+            "platforms;android-36-ext1" \
+            "build-tools;36.0.0"
+
+      - name: Generate Debug Keystore
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          keytool -genkeypair -v \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000
 
       - name: Build APK
-        working-directory: project
-        run: |
-          if [ -f gradlew ]; then
-            chmod +x gradlew
-            ./gradlew --no-daemon assembleDebug
-          else
-            gradle --no-daemon assembleDebug
-          fi
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: ./gradlew --no-daemon --stacktrace assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Sky-Note-AI-APK
-          path: project/app/build/outputs/apk/debug/*.apk
+          name: Sky-Note-AI-Beta-APK
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+          
