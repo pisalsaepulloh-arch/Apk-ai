@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07172c">
+<meta name="description" content="Sky Note AI — teman digital untuk catatan, ide, surat, dan aktivitas harian.">
+<title>Sky Note AI — Your Smart AI Companion</title>
+<style>
+:root{--bg:#07172c;--panel:#102844;--panel2:#142f50;--line:#25486c;--blue:#83caff;--text:#edf6ff;--muted:#a9bfd4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 5%,#153c68 0,transparent 38%),linear-gradient(180deg,#07172c,#0a2039 70%,#07172c);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-weight:800;font-size:1.2rem;letter-spacing:.2px}.brand span{color:var(--blue)}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.94rem}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center;padding:56px 0 76px}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.75rem}.hero h1{font-size:clamp(2.6rem,6vw,4.7rem);line-height:1.04;margin:15px 0}.hero h1 em{font-style:normal;color:var(--blue)}.lead{color:var(--muted);font-size:1.12rem;max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:999px;font-weight:750;background:var(--blue);color:#08203a;box-shadow:0 10px 30px #5db8ff25}.btn.secondary{background:#142f50;color:var(--text);border:1px solid var(--line);box-shadow:none}.hero-art{position:relative}.hero-art img{width:100%;display:block;border-radius:26px;border:1px solid #6ca9df55;box-shadow:0 25px 70px #0007}.glow{position:absolute;inset:12% 10%;background:#4daeff33;filter:blur(70px);z-index:-1}
+section{padding:58px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 30px}.section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:8px 0}.section-head p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.feature{background:linear-gradient(145deg,#132f50,#0d223c);border:1px solid var(--line);border-radius:20px;padding:22px}.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#1b4a75;color:var(--blue);font-size:1.35rem}.feature h3{margin:13px 0 5px;font-size:1.05rem}.feature p{margin:0;color:var(--muted);font-size:.92rem}.screens{display:grid;grid-template-columns:1fr 1fr;gap:22px}.shot{background:#102844;border:1px solid var(--line);border-radius:22px;padding:12px}.shot img{width:100%;height:520px;object-fit:contain;background:#08182b;border-radius:14px}.shot p{color:var(--muted);padding:0 8px}.cta{margin:40px auto 70px;padding:42px 28px;text-align:center;border-radius:28px;background:linear-gradient(120deg,#173d65,#102844);border:1px solid #37658d}.cta h2{font-size:2rem;margin:0 0 8px}.cta p{color:var(--muted);margin:0 0 22px}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:35px 0 55px}.hero-art{max-width:560px;margin:auto}.grid{grid-template-columns:repeat(2,1fr)}.screens{grid-template-columns:1fr}.shot img{height:auto;max-height:650px}.navlinks{gap:12px;font-size:.82rem}}
+@media(max-width:480px){.navlinks a:nth-child(2){display:none}.grid{grid-template-columns:1fr 1fr;gap:10px}.feature{padding:16px}.hero h1{font-size:2.65rem}.cta h2{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="#">☁️ Sky Note <span>AI</span></a>
+  <nav class="navlinks"><a href="#fitur">Fitur</a><a href="#tampilan">Tampilan</a><a href="#tentang">Tentang</a></nav>
+</header>
+<main>
+<section class="wrap hero" id="tentang">
+  <div>
+    <div class="eyebrow">Your Smart AI Companion</div>
+    <h1>Teman digital untuk hari yang <em>lebih teratur.</em></h1>
+    <p class="lead">Catat hal penting, temukan ide bersama Awan AI, kirim surat hangat, dan atur aktivitas harianmu dalam satu ruang.</p>
+    <div class="actions">
+      <a class="btn" href="#fitur">Jelajahi Fitur</a>
+      <a class="btn secondary" href="#tampilan">Lihat Tampilan</a>
+    </div>
+  </div>
+  <div class="hero-art"><div class="glow"></div><img src="assets/poster.png" alt="Poster promosi Sky Note AI"></div>
+</section>
+<section class="wrap" id="fitur">
+  <div class="section-head"><div class="eyebrow">Yang bisa kamu lakukan</div><h2>Satu aplikasi, banyak kemungkinan.</h2><p>Temukan ruang yang mendukung ide, kebiasaan, dan keseharianmu.</p></div>
+  <div class="grid">
+    <article class="feature"><div class="ico">✦</div><h3>Awan AI</h3><p>Asisten AI untuk bertanya, berdiskusi, dan mencari inspirasi.</p></article>
+    <article class="feature"><div class="ico">▤</div><h3>Catatan Harian</h3><p>Simpan pikiran, cerita, dan rencana dalam satu tempat.</p></article>
+    <article class="feature"><div class="ico">✉</div><h3>Surat Langit</h3><p>Kirim dan terima surat hangat dari sesama pengguna.</p></article>
+    <article class="feature"><div class="ico">✓</div><h3>Tugas Harian</h3><p>Susun target agar aktivitas terasa lebih terarah.</p></article>
+    <article class="feature"><div class="ico">♡</div><h3>Syukur</h3><p>Luangkan waktu untuk mencatat hal baik setiap hari.</p></article>
+    <article class="feature"><div class="ico">◷</div><h3>Fokus Timer</h3><p>Bantu mengatur sesi fokus dan waktu istirahat.</p></article>
+    <article class="feature"><div class="ico">♧</div><h3>Pengingat</h3><p>Catat hal penting yang perlu kamu ingat.</p></article>
+    <article class="feature"><div class="ico">✧</div><h3>Wawasan</h3><p>Lihat inspirasi dan refleksi untuk keseharianmu.</p></article>
+  </div>
+</section>
+<section class="wrap" id="tampilan">
+  <div class="section-head"><div class="eyebrow">Intip aplikasinya</div><h2>Dirancang untuk menemani harimu.</h2><p>Tampilan bernuansa gelap dengan aksen biru yang nyaman dilihat.</p></div>
+  <div class="screens">
+    <div class="shot"><img src="assets/beranda.jpg" alt="Contoh tampilan beranda Sky Note AI"><p><strong>Beranda & Catatan</strong><br>Menu cepat untuk mengakses fitur harian.</p></div>
+    <div class="shot"><img src="assets/surat-langit.jpg" alt="Contoh tampilan Surat Langit"><p><strong>Surat Langit</strong><br>Ruang untuk mengirim dan menerima surat.</p></div>
+  </div>
+</section>
+<section class="wrap"><div class="cta"><h2>Mulai hari dengan lebih terarah.</h2><p>Sky Note AI — teman digital untuk catatan, ide, dan aktivitasmu.</p><a class="btn" href="mailto:hello@skynoteai.example?subject=Info%20Sky%20Note%20AI">Hubungi Pengembang</a></div></section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> Sky Note AI</span><span>Made with ☁️ for brighter days.</span></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body></html>
